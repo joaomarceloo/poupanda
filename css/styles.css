@@ -1,0 +1,354 @@
+    /* =========================================================================
+       DESIGN TOKENS & IDENTIDADE VISUAL POUPANDA (Fiel às telas do Canva)
+       ========================================================================= */
+    :root {
+      --leaf-green: #84be3c;
+      --dark-green: #4c7c15;
+      --coin-yellow: #fbd043;
+      --coin-gold: #f5b82e;
+      --vivid-blue: #007cc3;
+      --navy-blue: #004b87;
+      --shop-teal: #18b3cf;
+      --cartoon-ink: #1a1a1a;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: radial-gradient(circle at top left, #e0f2fe 0%, #f1f5f9 45%, #e2e8f0 100%);
+      color: #1e293b;
+      margin: 0;
+      min-height: 100vh;
+    }
+
+    .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Moldura realista do smartphone (390x820 no desktop, fluido no mobile) */
+    .phone-chassis {
+      width: 100%;
+      max-width: 396px;
+      height: 820px;
+      max-height: 94vh;
+      background: #111827;
+      border-radius: 46px;
+      padding: 10px;
+      box-shadow:
+        0 28px 65px rgba(15, 23, 42, 0.28),
+        0 0 0 3px #334155,
+        inset 0 0 6px rgba(255, 255, 255, 0.2);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 440px) {
+      .phone-chassis {
+        max-width: 100vw;
+        height: 100dvh;
+        max-height: 100dvh;
+        border-radius: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+      .phone-screen {
+        border-radius: 0 !important;
+      }
+      .phone-notch {
+        display: none !important;
+      }
+    }
+
+    .phone-screen {
+      width: 100%;
+      height: 100%;
+      border-radius: 36px;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(180deg, #74c7f7 0%, #9fdafa 38%, #c7ecff 75%, #e0f5ff 100%);
+    }
+
+    /* Textura suave de nuvens estilo aquarela (telas do Canva) */
+    .sky-clouds {
+      background-color: #8fd6fa;
+      background-image:
+        radial-gradient(ellipse 140px 70px at 14% 12%, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0) 70%),
+        radial-gradient(ellipse 170px 85px at 86% 18%, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0) 72%),
+        radial-gradient(ellipse 190px 95px at 22% 45%, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 70%),
+        radial-gradient(ellipse 160px 80px at 82% 58%, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0) 70%),
+        radial-gradient(ellipse 220px 100px at 50% 88%, rgba(255, 255, 255, 0.68) 0%, rgba(255, 255, 255, 0) 72%),
+        linear-gradient(180deg, #78caf8 0%, #9cd8fa 45%, #cdeeff 100%);
+    }
+
+    /* Notch decorativo do celular */
+    .phone-notch {
+      position: absolute;
+      top: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 112px;
+      height: 22px;
+      background: #111827;
+      border-radius: 999px;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 12px;
+      pointer-events: none;
+    }
+    .phone-notch::after {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #1e293b;
+      border: 1px solid #334155;
+    }
+
+    /* Estilo Cartoon Tátil 3D (fiel aos botões das telas do Canva) */
+    .cartoon-box {
+      border: 2.5px solid var(--cartoon-ink);
+      box-shadow: 0 4px 0 var(--cartoon-ink);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+    }
+
+    .cartoon-btn {
+      border: 2.5px solid var(--cartoon-ink);
+      box-shadow: 0 4px 0 var(--cartoon-ink);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+    .cartoon-btn:hover:not(:disabled) {
+      filter: brightness(1.04);
+    }
+    .cartoon-btn:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--cartoon-ink);
+    }
+    .cartoon-btn:disabled {
+      cursor: not-allowed;
+      opacity: 0.72;
+    }
+
+    .cartoon-border-sm {
+      border: 2px solid var(--cartoon-ink);
+    }
+
+    /* Texto branco com contorno preto (usado nos botões da Home e Cofrinho) */
+    .text-stroke {
+      color: #ffffff;
+      text-shadow:
+        -1.5px -1.5px 0 #1a1a1a,
+         1.5px -1.5px 0 #1a1a1a,
+        -1.5px  1.5px 0 #1a1a1a,
+         1.5px  1.5px 0 #1a1a1a,
+         0px    2.5px 0 #1a1a1a;
+    }
+
+    .title-green-underline {
+      color: #4c7c15;
+      text-shadow: 0 1.5px 0 rgba(255, 255, 255, 0.75);
+      border-bottom: 3.5px solid #4c7c15;
+      display: inline-block;
+      line-height: 1.1;
+      padding-bottom: 2px;
+    }
+
+    /* Animações do Mascote e Feedback Gamificado (RU04) */
+    @keyframes pandaFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    @keyframes pandaCelebrate {
+      0% { transform: scale(1) rotate(0deg); }
+      25% { transform: scale(1.12) rotate(-6deg) translateY(-10px); }
+      50% { transform: scale(1.14) rotate(6deg) translateY(-14px); }
+      75% { transform: scale(1.08) rotate(-4deg) translateY(-6px); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.92) translateY(8px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes coinFall {
+      0% { opacity: 1; transform: translateY(-30px) scale(0.7); }
+      70% { opacity: 1; transform: translateY(15px) scale(1.1); }
+      100% { opacity: 0; transform: translateY(45px) scale(0.9); }
+    }
+
+    .animate-panda-float {
+      animation: pandaFloat 3.2s ease-in-out infinite;
+    }
+    .animate-panda-celebrate {
+      animation: pandaCelebrate 0.65s ease-in-out 2;
+    }
+    .animate-pop {
+      animation: popIn 0.22s ease-out forwards;
+    }
+    .coin-particle {
+      position: absolute;
+      pointer-events: none;
+      animation: coinFall 0.9s ease-in forwards;
+      z-index: 45;
+    }
+
+    /* Scrollbar discreta dentro da tela do celular */
+    .app-scroll {
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(26, 26, 26, 0.2) transparent;
+    }
+    .app-scroll::-webkit-scrollbar {
+      width: 5px;
+    }
+    .app-scroll::-webkit-scrollbar-thumb {
+      background: rgba(26, 26, 26, 0.22);
+      border-radius: 999px;
+    }
+
+    /* Colina verde na parte inferior da Home (idêntica à Tela 2 do Canva) */
+    .home-hill {
+      background: #9cd44d;
+      border-top-left-radius: 55% 42px;
+      border-top-right-radius: 55% 42px;
+      box-shadow: inset 0 6px 0 rgba(255, 255, 255, 0.22);
+    }
+
+    /* Barra de Energia / Rendimento estilo gradiente verde */
+    .stat-track {
+      background: #4c7c15;
+      border: 2.5px solid #1a1a1a;
+      border-radius: 999px;
+      height: 28px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.25);
+    }
+    .stat-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #629b1d 0%, #8bc63f 55%, #c5e878 100%);
+      border-radius: 999px;
+      transition: width 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+/* =========================================================================
+       MELHORIAS V2 (Baseadas na Avaliação Heurística e Teste de Usabilidade - Etapa 6)
+       ========================================================================= */
+
+    /* Cabeçalho padronizado com maior espaçamento e proteção contra toque acidental (H05) */
+    .v2-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 46px;
+    }
+
+    /* Botão de narração em áudio em alto contraste e posição fixa à direita (Prob. 1 / RU02 / H05) */
+    .v2-audio-btn {
+      min-height: 42px;
+      min-width: 44px;
+      padding: 0 12px;
+      border-radius: 999px;
+      background: #fbd043;
+      color: #0f172a;
+      border: 2.5px solid var(--cartoon-ink);
+      box-shadow: 0 3px 0 var(--cartoon-ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      font-weight: 900;
+      font-size: 12px;
+      line-height: 1;
+      cursor: pointer;
+      user-select: none;
+      flex-shrink: 0;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+    }
+    .v2-audio-btn:hover {
+      filter: brightness(1.05);
+    }
+    .v2-audio-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--cartoon-ink);
+    }
+
+    /* Botão de ajuda contextual (?) no Minijogo (H03) */
+    .v2-help-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      background: #007cc3;
+      color: #ffffff;
+      border: 2.5px solid var(--cartoon-ink);
+      box-shadow: 0 3px 0 var(--cartoon-ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 19px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    .v2-help-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--cartoon-ink);
+    }
+
+    /* Espaços visuais dos 4 dígitos do PIN + animação de erro (H02) */
+    .v2-pin-slot {
+      width: 48px;
+      height: 52px;
+      border-radius: 14px;
+      border: 2.5px solid #cbd5e1;
+      background: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: #0f172a;
+      transition: all 0.15s ease;
+    }
+    .v2-pin-slot.filled {
+      border-color: #007cc3;
+      background: #e0f2fe;
+    }
+    .v2-pin-slot.error {
+      border-color: #e11d48;
+      background: #fff1f2;
+    }
+
+    @keyframes pinShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+    .animate-pin-shake {
+      animation: pinShake 0.35s ease-in-out;
+    }
+
+    /* Barra regressiva de 5 segundos do aviso "Desfazer" no Cofrinho (H04) */
+    @keyframes undoShrink {
+      from { width: 100%; }
+      to { width: 0%; }
+    }
+    .undo-progress-bar {
+      animation: undoShrink 5s linear forwards;
+    }
